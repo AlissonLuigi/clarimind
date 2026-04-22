@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="background:#030305;color-scheme:dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#030305">
+<title>ClairiMind — Sistema de Clareza Mental | Lucas Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --v:#030305;--dp:#07070d;--sf:#0c0c14;--lf:#121220;--pn:#17172a;
+  --r1:rgba(255,255,255,.055);--r2:rgba(255,255,255,.10);--r3:rgba(255,255,255,.18);
+  /* FIXED: solid colors instead of low-opacity rgba for text */
+  --w:#f2f0ec;
+  --w2:#8e8c88;   /* was rgba(242,240,236,.46) — invisible on mobile light mode */
+  --w3:#4e4d4a;   /* was rgba(242,240,236,.16) — invisible on mobile light mode */
+  --w4:#1a1a18;   /* was rgba(242,240,236,.05) */
+  --j:#7ab88a;--j2:rgba(122,184,138,.12);--j3:#a8ccb4;--j4:rgba(122,184,138,.06);
+  --jg:rgba(122,184,138,.22);
+  --g:#b8924e;--g2:rgba(184,146,78,.1);
+  --rd:#c94444;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--snap:cubic-bezier(.34,1.56,.64,1);--organic:cubic-bezier(.22,1,.36,1)
+}
+html{scroll-behavior:smooth;background:#030305}
+body{
+  font-family:var(--sans);
+  background-color:#030305 !important;
+  color:#f2f0ec !important;
+  overflow-x:hidden;
+  cursor:none;
+  -webkit-font-smoothing:antialiased;
+  forced-color-adjust:none;
+  -webkit-text-size-adjust:100%
+}
+@media(pointer:coarse){body{cursor:auto}}
+
+/* ── GRAIN ── */
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  background-size:160px;opacity:.45}
+
+/* ── SCROLL PROGRESS ── */
+#sprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:9998;background:linear-gradient(90deg,var(--j),var(--j3));transform-origin:left;transform:scaleX(0);transition:transform .1s linear}
+
+/* ── AURORA BACKGROUND ── */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aur-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12;animation:orb-drift linear infinite}
+.aur-orb:nth-child(1){width:600px;height:600px;background:radial-gradient(circle,#7ab88a,transparent 70%);top:-10%;left:-10%;animation-duration:22s;animation-delay:0s}
+.aur-orb:nth-child(2){width:500px;height:500px;background:radial-gradient(circle,#b8924e,transparent 70%);bottom:-15%;right:-15%;animation-duration:28s;animation-delay:-8s}
+.aur-orb:nth-child(3){width:400px;height:400px;background:radial-gradient(circle,#7ab88a,transparent 70%);top:40%;left:50%;animation-duration:18s;animation-delay:-5s;opacity:.07}
+@keyframes orb-drift{
+  0%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(40px,-30px) scale(1.05)}
+  50%{transform:translate(-20px,50px) scale(.96)}
+  75%{transform:translate(30px,20px) scale(1.08)}
+  100%{transform:translate(0,0) scale(1)}
+}
+
+/* ── MOUSE GLOW ── */
+#mglow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(122,184,138,.06),transparent 65%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
+@media(pointer:coarse){#mglow{display:none}}
+
+/* ── CSS PARTICLES ── */
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pt{position:absolute;border-radius:50%;background:rgba(122,184,138,.45);animation:pfloat linear infinite}
+@keyframes pfloat{0%{transform:translate(0,100vh) scale(0);opacity:0}8%{opacity:.8}88%{opacity:.35}100%{transform:translate(var(--dx),calc(-110vh)) scale(1);opacity:0}}
+
+/* ── CURSOR ── */
+#cur{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;mix-blend-mode:difference}
+#cd,#cr{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+#cd{width:5px;height:5px;background:#f2f0ec;transition:width .2s,height .2s}
+#cr{width:32px;height:32px;border:1px solid rgba(255,255,255,.28);transition:width .38s var(--ease),height .38s var(--ease),opacity .28s}
+body.hov #cd{width:10px;height:10px}
+body.hov #cr{width:48px;height:48px;opacity:.44}
+@media(pointer:coarse){#cur{display:none}}
+
+.page{position:relative;z-index:2}
+.col{max-width:680px;margin:0 auto;padding:0 22px}
+.cw{max-width:860px;margin:0 auto;padding:0 22px}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(3,3,5,.75);backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--r1);transition:padding .4s var(--ease)}
+.nav.sm{padding:10px 28px}
+.logo{font-family:var(--serif);font-size:18px;font-weight:300;color:#f2f0ec;display:flex;align-items:center;gap:9px}
+.lmark{width:22px;height:22px;border:1px solid var(--j);border-radius:5px;display:grid;place-items:center}
+.ldot{width:7px;height:7px;background:var(--j);border-radius:50%;animation:gp 2.5s ease infinite}
+@keyframes gp{0%,100%{box-shadow:0 0 0 0 rgba(122,184,138,.5)}50%{box-shadow:0 0 0 7px rgba(122,184,138,0)}}
+.ncta{font-size:12px;font-weight:500;color:#030305;background:#f2f0ec;padding:9px 20px;border-radius:100px;border:none;cursor:pointer;text-decoration:none;transition:background .22s,transform .15s var(--snap)}
+.ncta:hover{background:var(--j3);transform:translateY(-1px)}
+.live-badge{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--w2);letter-spacing:.06em}
+.live-dot{width:5px;height:5px;border-radius:50%;background:#e05050;animation:gp 1.4s ease infinite}
+
+/* ── HERO ── */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 22px 88px;position:relative;overflow:hidden}
+@keyframes su{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+.ey{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;opacity:0;animation:su 1s var(--ease) .1s forwards}
+.ep{width:6px;height:6px;border-radius:50%;background:var(--j);animation:gp 2s ease infinite}
+.et{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--j)}
+
+/* WORD REVEAL headline */
+.h1{font-family:var(--serif);font-size:clamp(44px,8.5vw,86px);line-height:.97;letter-spacing:-.01em;font-weight:300;color:#f2f0ec;margin-bottom:20px;max-width:650px}
+.h1-word{display:inline-block;opacity:0;transform:translateY(30px);transition:opacity .7s var(--organic),transform .7s var(--organic)}
+.h1-word.on{opacity:1;transform:none}
+.h1 i .h1-word{color:var(--j3);font-style:normal}
+.h1 .dm .h1-word{color:var(--w2)}
+
+.punch{font-size:clamp(16px,2.5vw,21px);font-weight:300;color:var(--j3);margin-bottom:16px;letter-spacing:.01em;opacity:0;animation:su 1s var(--ease) .9s forwards}
+.hsub{font-size:15px;font-weight:300;line-height:1.88;color:var(--w2);max-width:460px;margin-bottom:44px;opacity:0;animation:su 1s var(--ease) 1.1s forwards}
+
+/* MAGNETIC BUTTON WRAPPER */
+.mag-wrap{display:inline-block;opacity:0;animation:su 1s var(--ease) 1.25s forwards}
+.hbtn{display:inline-flex;align-items:center;gap:10px;background:#f2f0ec;color:#030305;font-family:var(--sans);font-size:14px;font-weight:500;padding:17px 34px;border-radius:100px;border:none;cursor:pointer;text-decoration:none;transition:background .25s,box-shadow .3s;position:relative;overflow:hidden}
+.hbtn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(122,184,138,.2),transparent);opacity:0;transition:opacity .35s}
+.hbtn:hover{background:var(--j3);box-shadow:0 18px 52px rgba(0,0,0,.5)}
+.hbtn:hover::before{opacity:1}
+.hbtn .ar{transition:transform .3s var(--snap)}
+.hbtn:hover .ar{transform:translateX(5px)}
+.hgh{font-size:13px;color:var(--w3);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color .2s;margin-left:16px;opacity:0;animation:su .8s var(--ease) 1.4s forwards}
+.hgh:hover{color:#f2f0ec}
+
+/* SHIMMER text */
+.shimmer{background:linear-gradient(90deg,var(--j3) 0%,#f2f0ec 45%,var(--j3) 90%);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.hint{position:absolute;bottom:24px;right:24px;display:flex;flex-direction:column;align-items:center;gap:7px;opacity:0;animation:fi 1s ease 1.8s forwards}
+.hl{width:1px;height:34px;background:linear-gradient(to bottom,transparent,var(--j));animation:drop 1.8s ease infinite}
+@keyframes drop{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.4) translateY(8px);opacity:.2}}
+.hlb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--w3)}
+
+/* ── STATS ── */
+.stats{border-top:1px solid var(--r1);border-bottom:1px solid var(--r1);padding:40px 22px;background:#07070d}
+.sti{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.st{padding:0 36px;border-right:1px solid var(--r1)}
+.st:first-child{padding-left:0}.st:last-child{border-right:none}
+.stnum{font-family:var(--serif);font-size:44px;font-weight:300;line-height:1;color:#f2f0ec;letter-spacing:-.02em;display:flex;align-items:baseline;gap:4px}
+.stunit{font-size:20px;color:var(--j)}
+.stlb{font-size:12px;font-weight:300;color:var(--w2);line-height:1.5;margin-top:6px}
+.stsrc{font-size:10px;color:var(--w3);margin-top:3px}
+@media(max-width:580px){.sti{grid-template-columns:1fr;gap:28px}.st{padding:0;border:none}}
+
+/* ── SECTIONS ── */
+.sec{padding:100px 22px;position:relative;overflow:hidden}
+.sdk{background:#07070d}.sp{background:#0c0c14}
+.ov{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--j);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.ov::before{content:'';width:22px;height:1px;background:var(--j)}
+.sh{font-family:var(--serif);font-size:clamp(32px,5.5vw,54px);font-weight:300;line-height:1.08;letter-spacing:-.01em;color:#f2f0ec;margin-bottom:14px}
+.sh i{font-style:italic;color:var(--j3)}
+.sh .dm{color:var(--w2)}
+.sb{font-size:14px;font-weight:300;line-height:1.9;color:var(--w2);max-width:520px}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .68s var(--organic),transform .68s var(--organic)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ── GLOW BORDER cards ── */
+.gcard{position:relative;transition:transform .35s var(--organic);border-radius:inherit}
+.gcard::before{content:'';position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(135deg,rgba(122,184,138,.3),transparent 50%,rgba(122,184,138,.15));opacity:0;transition:opacity .35s}
+.gcard:hover{transform:translateY(-4px)}
+.gcard:hover::before{opacity:1}
+
+/* ═══════════════ QUIZ ═══════════════ */
+#quiz-section{padding:80px 22px 100px;background:#07070d}
+.quiz-shell{background:#121220;border:1px solid var(--r2);border-radius:28px;padding:48px 44px;position:relative;overflow:hidden;max-width:640px;margin:0 auto}
+.quiz-shell::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--j),transparent)}
+@media(max-width:560px){.quiz-shell{padding:30px 22px;border-radius:20px}}
+
+.qtrack{display:flex;gap:4px;margin-bottom:34px}
+.qt{height:2px;flex:1;background:var(--r2);border-radius:2px;transition:background .5s var(--ease)}
+.qt.done{background:var(--j)}.qt.cur{background:rgba(122,184,138,.38)}
+
+.qstep{display:none;animation:su .45s var(--ease) forwards}
+.qstep.active{display:block}
+.qnum{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--j);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.qnum::after{content:'';flex:1;height:1px;background:var(--r2)}
+.qtxt{font-family:var(--serif);font-size:clamp(18px,3.2vw,24px);font-weight:300;line-height:1.3;color:#f2f0ec;margin-bottom:26px}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qopt{display:flex;align-items:flex-start;gap:13px;padding:15px 18px;background:#0c0c14;border:1px solid var(--r1);border-radius:12px;cursor:pointer;transition:border-color .22s,background .22s,transform .18s var(--snap);font-size:13px;color:var(--w2);line-height:1.6;text-align:left;width:100%}
+.qopt:hover{border-color:rgba(122,184,138,.4);background:rgba(122,184,138,.06);color:#f2f0ec;transform:translateX(4px)}
+.qopt.sel{border-color:var(--j);background:rgba(122,184,138,.12);color:#f2f0ec}
+.qmark{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--r3);flex-shrink:0;margin-top:2px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.qopt.sel .qmark,.qopt:hover .qmark{background:var(--j);border-color:var(--j)}
+.qmdot{width:6px;height:6px;border-radius:50%;background:#030305;opacity:0;transition:opacity .2s}
+.qopt.sel .qmdot,.qopt:hover .qmdot{opacity:1}
+.qnav{display:flex;justify-content:flex-end;margin-top:22px}
+.qnxt{font-size:13px;font-weight:500;color:#030305;background:var(--j);padding:11px 24px;border-radius:100px;border:none;cursor:pointer;display:none;transition:background .2s,transform .18s var(--snap);box-shadow:0 6px 24px rgba(122,184,138,.25)}
+.qnxt:hover{background:var(--j3);transform:translateY(-2px)}
+.qnxt.show{display:block}
+
+/* ── BRAIN SCAN ANALYZING ── */
+.analyzing{text-align:center;padding:44px 0;display:none}
+.analyzing.show{display:block;animation:su .5s var(--ease) forwards}
+.scan-frame{width:120px;height:120px;margin:0 auto 24px;position:relative}
+.scan-rings span{position:absolute;border-radius:50%;border:1px solid rgba(122,184,138,.2);inset:0;transform:scale(1);animation:scan-ring 2.4s ease infinite}
+.scan-rings span:nth-child(2){animation-delay:.6s;border-color:rgba(122,184,138,.15)}
+.scan-rings span:nth-child(3){animation-delay:1.2s;border-color:rgba(122,184,138,.1)}
+@keyframes scan-ring{0%{transform:scale(.3);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+.scan-core{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.scan-dot{width:16px;height:16px;border-radius:50%;background:var(--j);animation:scan-pulse 1.2s ease infinite;box-shadow:0 0 0 0 rgba(122,184,138,.5)}
+@keyframes scan-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(122,184,138,.5)}50%{transform:scale(1.3);box-shadow:0 0 0 12px rgba(122,184,138,0)}}
+.scan-line{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--j),transparent);animation:scan-sweep 1.8s ease infinite;opacity:.7}
+@keyframes scan-sweep{0%{top:0;opacity:0}10%{opacity:.7}90%{opacity:.7}100%{top:100%;opacity:0}}
+.anl-bars{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:24px auto 0}
+.anl-row{display:flex;align-items:center;gap:10px}
+.anl-label{font-size:12px;color:var(--w2);width:140px;flex-shrink:0;text-align:right}
+.anl-track{flex:1;height:3px;background:var(--r1);border-radius:2px;overflow:hidden}
+.anl-fill{height:100%;border-radius:2px;background:var(--j);width:0;transition:width 1.8s var(--organic)}
+.anl-title{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--w2);margin-bottom:6px}
+.anl-sub{font-size:13px;color:var(--w3)}
+
+/* ── RESULT PANEL ── */
+.qres{display:none;animation:su .65s var(--ease) forwards}
+.qres.show{display:block}
+.qr-top{display:flex;align-items:flex-start;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.ring-wrap{position:relative;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ring-num{font-family:var(--serif);font-size:30px;font-weight:300;line-height:1;color:#f2f0ec}
+.ring-lbl{font-size:10px;color:var(--w3);letter-spacing:.05em}
+.qr-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;padding:4px 12px;border-radius:100px;background:rgba(122,184,138,.12);border:1px solid rgba(122,184,138,.22);color:var(--j);margin-bottom:10px}
+.qr-name{font-family:var(--serif);font-size:clamp(22px,4vw,30px);font-weight:300;line-height:1.1;color:#f2f0ec;margin-bottom:8px;min-height:40px}
+.qr-sub{font-size:13px;font-weight:300;color:var(--w2);line-height:1.7;max-width:360px}
+.sbars{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.sbar-row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+.sbar-lbl{font-size:11px;color:var(--w2);margin-bottom:4px}
+.sbar-track{height:4px;background:var(--r1);border-radius:2px;overflow:hidden}
+.sbar-fill{height:100%;border-radius:2px;background:var(--j);width:0;transition:width 1.3s var(--organic)}
+.sbar-val{font-size:11px;font-weight:500;color:var(--j);width:34px;text-align:right}
+.profile-urgency{background:rgba(122,184,138,.07);border:1px solid rgba(122,184,138,.16);border-radius:10px;padding:11px 14px;margin-bottom:20px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--j)}
+.urg-pulse{width:6px;height:6px;border-radius:50%;background:var(--j);flex-shrink:0;animation:gp 1.6s infinite}
+.diag-hd{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--j);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.diag-hd::after{content:'';flex:1;height:1px;background:var(--r1)}
+.dcards{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.dc-open{background:#17172a;border:1px solid var(--r2);border-radius:14px;padding:20px 22px}
+.dco-tag{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--j);margin-bottom:7px}
+.dco-title{font-size:15px;font-weight:500;color:#f2f0ec;margin-bottom:7px;line-height:1.3}
+.dco-body{font-size:13px;font-weight:300;color:var(--w2);line-height:1.75}
+.dc-partial{background:#17172a;border:1px solid var(--r1);border-radius:14px;padding:20px 22px;position:relative;overflow:hidden}
+.dcp-vis{font-size:13px;font-weight:300;color:var(--w2);line-height:1.75;margin-bottom:8px}
+.dcp-blur{position:relative}
+.dcp-blur p{font-size:13px;font-weight:300;color:var(--w2);line-height:1.75;filter:blur(5px);user-select:none;pointer-events:none}
+.dcp-blur::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 25%,#17172a 90%)}
+.dc-locked{background:#17172a;border:1px solid var(--r1);border-radius:14px;overflow:hidden;position:relative;min-height:90px}
+.dcl-blur{padding:20px 22px;filter:blur(9px);user-select:none;pointer-events:none;opacity:.45}
+.dcl-blur p{font-size:13px;font-weight:300;color:var(--w2);line-height:1.75}
+.dcl-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(3,3,5,.58);backdrop-filter:blur(2px)}
+.dcl-icon{width:38px;height:38px;border-radius:50%;background:var(--r1);border:1px solid var(--r2);display:grid;place-items:center}
+.dcl-txt{font-size:12px;font-weight:500;color:var(--w2);text-align:center;max-width:200px;line-height:1.4}
+
+/* ── QUIZ OFFER ── */
+.quiz-offer{background:linear-gradient(145deg,rgba(122,184,138,.1),rgba(122,184,138,.04));border:1px solid rgba(122,184,138,.25);border-radius:20px;padding:28px 24px;margin-top:8px}
+.qo-pre{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--j);margin-bottom:8px}
+.qo-title{font-family:var(--serif);font-size:clamp(17px,3vw,22px);font-weight:300;line-height:1.2;color:#f2f0ec;margin-bottom:8px}
+.qo-sub{font-size:13px;font-weight:300;color:var(--w2);line-height:1.65;margin-bottom:18px}
+.qo-price{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:4px}
+.qop-old{font-family:var(--serif);font-size:17px;color:var(--w3);text-decoration:line-through}
+.qop-new{font-family:var(--serif);font-size:50px;font-weight:300;color:#f2f0ec;line-height:1;letter-spacing:-.02em}
+.qop-cur{font-size:22px;color:var(--j)}
+.qo-day{font-size:11px;color:var(--j);font-style:italic;margin-bottom:18px;text-align:center}
+.qo-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--j);color:#030305;font-family:var(--sans);font-size:14px;font-weight:500;padding:18px 24px;border-radius:100px;border:none;cursor:pointer;text-decoration:none;transition:background .22s,transform .2s var(--snap),box-shadow .3s;margin-bottom:12px;box-shadow:0 8px 32px rgba(122,184,138,.3)}
+.qo-btn:hover{background:var(--j3);transform:translateY(-2px);box-shadow:0 14px 44px rgba(122,184,138,.4)}
+.qo-btn .ar{transition:transform .3s var(--snap)}
+.qo-btn:hover .ar{transform:translateX(4px)}
+.qo-trust{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;color:var(--w3);flex-wrap:wrap}
+.qot-sep{width:3px;height:3px;border-radius:50%;background:rgba(122,184,138,.4)}
+.qo-timer{font-size:12px;color:var(--w3);display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:14px}
+.qt-val{font-family:var(--serif);font-size:16px;color:var(--j)}
+.qt-dot{width:5px;height:5px;border-radius:50%;background:var(--j);animation:gp 1.3s infinite;flex-shrink:0}
+
+/* ── 3D TILT CARDS ── */
+.tilt-card{transition:transform .2s var(--organic),box-shadow .3s;transform-style:preserve-3d}
+
+/* ── HOW / TIMELINE / STACK / OUTCOMES / FOR WHO / COMPARISON ── */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.hwi{padding:22px;background:#121220;border:1px solid var(--r1);border-radius:14px;text-align:center;position:relative;transition:border-color .25s,transform .35s var(--organic),box-shadow .35s}
+.hwi:hover{border-color:var(--jg);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px rgba(122,184,138,.15)}
+.hwin{font-family:var(--serif);font-size:34px;font-weight:300;color:var(--j);opacity:.18;line-height:1;margin-bottom:10px}
+.hwick{width:36px;height:36px;border-radius:9px;background:rgba(122,184,138,.12);border:1px solid rgba(122,184,138,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.hwit{font-size:13px;font-weight:500;color:#f2f0ec;margin-bottom:4px}
+.hwib{font-size:12px;font-weight:300;color:var(--w2);line-height:1.6}
+.hwar{display:none;position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--j);font-size:16px;z-index:1}
+@media(min-width:600px){.hwar{display:block}}
+@media(max-width:560px){.how{grid-template-columns:1fr;gap:10px}}
+
+.tl{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.tl::before{content:'';position:absolute;top:16px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--j),var(--j),transparent)}
+.tli{padding:36px 12px 0;position:relative;text-align:center}
+.tlnode{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#07070d;border:2px solid var(--j);transition:background .3s,box-shadow .3s}
+.tli:hover .tlnode{background:var(--j);box-shadow:0 0 0 5px rgba(122,184,138,.2)}
+.tlwk{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--j);margin-bottom:6px}
+.tltit{font-size:13px;font-weight:500;color:#f2f0ec;margin-bottom:5px;line-height:1.3}
+.tlbd{font-size:12px;font-weight:300;color:var(--w2);line-height:1.55}
+@media(max-width:580px){.tl{grid-template-columns:1fr 1fr;gap:20px}.tl::before,.tlnode{display:none}.tli{padding-top:0}}
+
+.nstack{display:flex;flex-direction:column;margin-top:48px;position:relative}
+.nstack::before{content:'';position:absolute;left:14px;top:26px;bottom:26px;width:1px;background:linear-gradient(to bottom,var(--j),rgba(122,184,138,.04))}
+.nsi{display:grid;grid-template-columns:44px 1fr;padding:26px 0;border-bottom:1px solid var(--r1);position:relative;opacity:0;transform:translateX(-12px);transition:opacity .65s var(--organic),transform .65s var(--organic)}
+.nsi.on{opacity:1;transform:none}
+.nsn{display:flex;justify-content:center;padding-top:3px}
+.nsdot{width:9px;height:9px;border-radius:50%;background:#07070d;border:1.5px solid var(--j);position:relative;z-index:1;transition:background .25s,transform .3s var(--snap),box-shadow .3s}
+.nsi:hover .nsdot{background:var(--j);transform:scale(1.6);box-shadow:0 0 0 5px rgba(122,184,138,.2)}
+.nstag{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--j);margin-bottom:6px}
+.nstitle{font-family:var(--serif);font-size:22px;font-weight:300;line-height:1.2;color:#f2f0ec;margin-bottom:5px}
+.nsper{font-size:11px;color:var(--w3);margin-bottom:9px}
+.nsbody{font-size:13px;font-weight:300;color:var(--w2);line-height:1.82}
+.nsmet{display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:5px 12px;background:rgba(122,184,138,.1);border:1px solid rgba(122,184,138,.18);border-radius:100px;font-size:11px;color:var(--j)}
+
+.ocg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:40px}
+.oci{padding:18px;background:#121220;border:1px solid var(--r1);border-radius:12px;display:flex;gap:12px;align-items:flex-start;transition:border-color .25s,transform .3s var(--organic),box-shadow .3s}
+.oci:hover{border-color:var(--jg);transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.35)}
+.ocico{width:28px;height:28px;border-radius:7px;background:rgba(122,184,138,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ocit{font-size:13px;font-weight:500;color:#f2f0ec;margin-bottom:3px;line-height:1.3}
+.ocib{font-size:12px;font-weight:300;color:var(--w2);line-height:1.5}
+@media(max-width:500px){.ocg{grid-template-columns:1fr}}
+
+.fwg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.fwb{border:1px solid var(--r1);border-radius:14px;padding:24px;background:#121220;transition:border-color .25s}
+.fwb:hover{border-color:var(--r2)}
+.fwh{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.fwdot{width:8px;height:8px;border-radius:50%}
+.fwdot.y{background:var(--j)}.fwdot.n{background:var(--rd)}
+.fwht{font-size:13px;font-weight:500;color:#f2f0ec}
+.fwl{list-style:none;display:flex;flex-direction:column;gap:8px}
+.fwli{display:flex;align-items:flex-start;gap:8px;font-size:12px;font-weight:300;color:var(--w2);line-height:1.5}
+.fwck{flex-shrink:0;margin-top:2px}
+@media(max-width:560px){.fwg{grid-template-columns:1fr}}
+
+.ctbl{margin-top:40px;border:1px solid var(--r1);border-radius:14px;overflow:hidden}
+.cth{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;background:#121220;padding:12px 18px;gap:8px}
+.cthc{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--w2);text-align:center}
+.cthc:first-child{text-align:left}.cthc.hl{color:var(--j)}
+.ctr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;padding:12px 18px;gap:8px;border-top:1px solid var(--r1);align-items:center}
+.ctr:hover{background:var(--w4)}
+.crl{font-size:12px;color:var(--w2)}
+.crc{display:flex;justify-content:center;font-size:13px}
+.cy{color:var(--j)}.cn{color:var(--w3)}.cp{color:var(--g)}
+@media(max-width:620px){.ctbl{display:none}}
+
+/* ═══════════════ FOUNDER ═══════════════ */
+.founder-grid{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start;margin-top:48px}
+.founder-avatar{width:180px;height:180px;border-radius:20px;background:linear-gradient(135deg,#121220,#17172a);border:1px solid var(--r2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden}
+.founder-avatar::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(122,184,138,.1),transparent 70%)}
+.fa-init{font-family:var(--serif);font-size:52px;font-weight:300;color:var(--j3);line-height:1;position:relative;z-index:1}
+.fa-nm{font-size:11px;font-weight:500;color:var(--w2);position:relative;z-index:1}
+.founder-badge{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--j);color:#030305;font-size:10px;font-weight:500;padding:4px 12px;border-radius:100px;white-space:nowrap}
+.founder-cred{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.fc-it{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--w2)}
+.fc-dot{width:4px;height:4px;border-radius:50%;background:var(--j);flex-shrink:0}
+.fs-quote{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);font-weight:300;line-height:1.3;font-style:italic;color:#f2f0ec;margin-bottom:24px;padding-left:20px;border-left:2px solid var(--j)}
+.fs-body{font-size:14px;font-weight:300;color:var(--w2);line-height:1.9}
+.fs-body p{margin-bottom:14px}
+.fs-sig{margin-top:24px;display:flex;align-items:center;gap:12px}
+.fss-n{font-family:var(--serif);font-size:20px;font-weight:300;color:#f2f0ec}
+.fss-t{font-size:11px;color:var(--j)}
+@media(max-width:620px){.founder-grid{grid-template-columns:1fr}.founder-avatar{width:140px;height:140px}.fa-init{font-size:40px}}
+
+/* ═══════════════ PROOF ═══════════════ */
+.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:44px}
+.pc{background:#121220;border:1px solid var(--r1);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:border-color .28s,transform .35s var(--organic),box-shadow .35s}
+.pc:hover{border-color:var(--jg);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(122,184,138,.12)}
+.pc.ft{grid-column:span 2;background:linear-gradient(135deg,#17172a,#121220)}
+@media(max-width:540px){.pg{grid-template-columns:1fr}.pc.ft{grid-column:span 1}}
+.pc-wave{height:18px;margin-bottom:14px;opacity:.28}
+.pmet{display:inline-block;background:rgba(122,184,138,.12);border:1px solid rgba(122,184,138,.18);border-radius:100px;padding:3px 10px;font-size:11px;color:var(--j);margin-bottom:12px}
+.pq{font-family:var(--serif);font-size:15px;font-weight:300;font-style:italic;line-height:1.78;color:#f2f0ec;margin-bottom:16px}
+.pc.ft .pq{font-size:18px}
+.pf{display:flex;align-items:center;gap:10px}
+.pa{width:34px;height:34px;border-radius:50%;background:rgba(122,184,138,.12);border:1px solid rgba(122,184,138,.25);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;color:var(--j);flex-shrink:0}
+.pn{font-size:13px;font-weight:500;color:#f2f0ec}
+.pr{font-size:11px;color:var(--w3)}
+
+/* screenshot style */
+.pc-screen{background:#07070d;border-radius:10px;padding:12px 14px;margin-bottom:16px;border:1px solid var(--r1)}
+.pc-sh{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--r1)}
+.pc-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,rgba(122,184,138,.15),rgba(122,184,138,.08));border:1px solid rgba(122,184,138,.28);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;color:var(--j);flex-shrink:0}
+.pc-nm{font-size:12px;font-weight:500;color:#f2f0ec;line-height:1.2}
+.pc-rl{font-size:10px;color:var(--w3)}
+.pc-vf{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:10px;color:var(--j)}
+.pc-msg{font-size:13px;font-weight:300;color:var(--w2);line-height:1.75;font-style:italic}
+.pc-res{margin-top:10px;padding-top:10px;border-top:1px solid var(--r1);display:flex;align-items:center;gap:6px;font-size:11px;color:var(--j)}
+.pcr-dot{width:4px;height:4px;border-radius:50%;background:var(--j);flex-shrink:0}
+.pc-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pc-dt{font-size:10px;color:var(--w3)}
+.pc-st{color:var(--g);font-size:11px;letter-spacing:2px}
+
+.sct{background:#121220;border:1px solid var(--r2);border-radius:12px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.scnum{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--j);line-height:1}
+.sclb{font-size:12px;font-weight:300;color:var(--w2);line-height:1.4}
+.scpls{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--w3)}
+.scpd{width:5px;height:5px;border-radius:50%;background:var(--j);animation:gp 1.8s infinite}
+
+/* ═══════════════ OFFER ═══════════════ */
+.cost{background:#121220;border:1px solid var(--r2);border-radius:18px;padding:30px;margin-top:40px;text-align:center}
+.cost-main{font-family:var(--serif);font-size:clamp(26px,4.5vw,40px);font-weight:300;color:#f2f0ec;line-height:1.1;margin-bottom:9px}
+.cost-main span{color:var(--j)}
+.cost-items{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:14px}
+.coi{font-size:12px;color:var(--w2);display:flex;align-items:center;gap:6px}
+.cosep{width:1px;height:12px;background:var(--r2)}
+
+.ofr{background:#0c0c14;border:1px solid var(--r2);border-radius:26px;padding:48px 44px;position:relative;overflow:hidden;max-width:630px;margin:52px auto 0}
+.ofr::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--j),transparent)}
+.ofr::after{content:'';position:absolute;top:-70px;right:-70px;width:200px;height:200px;border-radius:50%;background:rgba(122,184,138,.04)}
+@media(max-width:540px){.ofr{padding:30px 20px;border-radius:18px}}
+.ofrtag{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--j);margin-bottom:14px}
+.ofrtit{font-family:var(--serif);font-size:clamp(24px,4vw,34px);font-weight:300;line-height:1.1;color:#f2f0ec;margin-bottom:28px}
+.ofrtit i{font-style:italic;color:var(--j3)}
+.dlv{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:30px}
+.dvi{display:flex;align-items:flex-start;gap:11px;font-size:13px;font-weight:300;color:var(--w2);line-height:1.5}
+.dvck{flex-shrink:0;width:17px;height:17px;border-radius:50%;background:rgba(122,184,138,.12);border:1px solid rgba(122,184,138,.22);display:grid;place-items:center;margin-top:2px}
+.dvn{font-weight:500;color:#f2f0ec}
+.bump{border:1px solid rgba(184,146,78,.2);background:rgba(184,146,78,.08);border-radius:12px;padding:15px 17px;margin-bottom:28px}
+.bumph{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.bumpb{font-size:12px;font-weight:300;color:var(--w2);line-height:1.5}
+.bumpp{font-size:12px;color:var(--g);margin-top:6px}
+.tmrow{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:20px;font-size:12px;color:var(--w3)}
+.tdot{width:5px;height:5px;border-radius:50%;background:var(--j);animation:gp 1.2s infinite;flex-shrink:0}
+.tm{font-family:var(--serif);font-size:17px;font-weight:300;color:var(--j);min-width:52px;text-align:center}
+.prb{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:4px}
+.pold{font-family:var(--serif);font-size:18px;font-weight:300;color:var(--w3);text-decoration:line-through}
+.pnew{font-family:var(--serif);font-size:60px;font-weight:300;color:#f2f0ec;line-height:1;letter-spacing:-.02em}
+.pcur{font-size:24px;color:var(--j)}
+.pnote{text-align:center;font-size:12px;color:var(--w3);margin-bottom:7px}
+.pday{text-align:center;font-size:12px;color:var(--j);font-style:italic;margin-bottom:24px}
+.obtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#f2f0ec;color:#030305;font-family:var(--sans);font-size:15px;font-weight:500;padding:20px 32px;border-radius:100px;border:none;cursor:pointer;text-decoration:none;transition:background .25s,transform .2s var(--snap),box-shadow .3s;position:relative;overflow:hidden}
+.obtn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(122,184,138,.25),transparent);opacity:0;transition:opacity .35s}
+.obtn:hover{background:var(--j3);transform:translateY(-2px);box-shadow:0 18px 54px rgba(0,0,0,.5)}
+.obtn:hover::before{opacity:1}
+.obtn .ar{transition:transform .3s var(--snap)}
+.obtn:hover .ar{transform:translateX(4px)}
+.ogar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:11px;color:var(--w3)}
+.ogsep{width:3px;height:3px;border-radius:50%;background:var(--j)}
+.zr{background:#121220;border:1px solid rgba(122,184,138,.13);border-radius:18px;padding:30px;margin:32px auto 0;max-width:560px;text-align:center}
+.zrico{width:48px;height:48px;border-radius:50%;border:2px solid var(--j);display:grid;place-items:center;margin:0 auto 14px}
+.zrtit{font-family:var(--serif);font-size:21px;font-weight:300;color:#f2f0ec;margin-bottom:8px}
+.zrbd{font-size:13px;font-weight:300;color:var(--w2);line-height:1.85;max-width:380px;margin:0 auto}
+
+.faql{max-width:600px;margin:44px auto 0}
+.fqi{border-top:1px solid var(--r1)}
+.fqi:last-child{border-bottom:1px solid var(--r1)}
+.fqq{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;font-family:var(--sans);font-size:13px;font-weight:400;color:#f2f0ec;cursor:pointer;text-align:left;transition:color .2s}
+.fqq:hover{color:var(--j3)}
+.fqic{flex-shrink:0;width:20px;height:20px;border:1px solid var(--r2);border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--ease),border-color .3s}
+.fqi.op .fqic{transform:rotate(45deg);border-color:var(--j)}
+.fqa{font-size:13px;font-weight:300;line-height:1.85;color:var(--w2);padding-bottom:18px;display:none;max-width:480px}
+.fqi.op .fqa{display:block}
+
+.final{padding:120px 22px 100px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 100%,rgba(122,184,138,.07) 0,transparent 65%)}
+.fh{font-family:var(--serif);font-size:clamp(38px,8vw,68px);font-weight:300;line-height:1.04;letter-spacing:-.01em;color:#f2f0ec;margin-bottom:16px;position:relative;z-index:1}
+.fh i{font-style:italic;color:var(--j3)}
+.fs{font-size:15px;font-weight:300;color:var(--w2);margin-bottom:40px;position:relative;z-index:1}
+.trust{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:30px;position:relative;z-index:1}
+.tri{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--w3)}
+.tri svg{color:var(--j)}
+
+footer{border-top:1px solid var(--r1);padding:26px 22px;text-align:center;font-size:11px;color:var(--w3);line-height:1.9;background:#07070d}
+footer a{color:var(--w3);text-decoration:none}
+footer a:hover{color:var(--j)}
+
+.sticky{display:none;position:fixed;bottom:0;left:0;right:0;z-index:400;padding:11px 18px calc(11px + env(safe-area-inset-bottom));background:rgba(3,3,5,.95);backdrop-filter:blur(20px);border-top:1px solid var(--r1)}
+.stin{display:flex;align-items:center;gap:11px}
+.sttxt strong{display:block;font-size:13px;font-weight:500;color:#f2f0ec}
+.sttxt span{font-size:11px;color:var(--w3)}
+.stbtn{flex-shrink:0;background:var(--j);color:#030305;font-family:var(--sans);font-size:13px;font-weight:500;padding:12px 20px;border-radius:100px;border:none;cursor:pointer;white-space:nowrap}
+@media(max-width:640px){.sticky{display:block}}
+
+.tw-cursor{display:inline-block;width:2px;height:.85em;background:var(--j);margin-left:2px;animation:blink .8s ease infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- UI -->
+<div id="sprog"></div>
+<div id="mglow"></div>
+<div id="cur"><div id="cd"></div><div id="cr"></div></div>
+
+<!-- AURORA + PARTICLES -->
+<div class="aurora"><div class="aur-orb"></div><div class="aur-orb"></div><div class="aur-orb"></div></div>
+<div class="particles" id="pts"></div>
+
+<div class="page">
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="logo"><div class="lmark"><div class="ldot"></div></div>ClairiMind</div>
+  <div class="live-badge"><div class="live-dot"></div><span id="live-count">47</span> online agora</div>
+  <a href="https://pay.cakto.com.br/37qxnpi_858998" class="ncta" target="_blank" rel="noopener">Garantir — R$&nbsp;67</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="col" style="position:relative;z-index:1">
+    <div class="ey"><div class="ep"></div><span class="et">Por Lucas Mendes · 2026</span></div>
+
+    <h1 class="h1" id="h1" style="margin-bottom:20px">
+      <span style="display:block">Seu cérebro</span>
+      <i><span style="display:block">não precisa</span>
+      <span style="display:block">de disciplina.</span></i>
+      <span class="dm" style="display:block">Precisa de sistema.</span>
+    </h1>
+
+    <p class="punch">Foco real. Ansiedade que vai. Em 28 dias.</p>
+    <p class="hsub">O protocolo de clareza mental criado após 3 anos pesquisando neurociência aplicada — especificamente para mentes de alta performance que sofrem com ansiedade.</p>
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0">
+      <div class="mag-wrap">
+        <a href="#quiz-section" class="hbtn" id="hero-cta">Fazer meu diagnóstico gratuito<svg class="ar" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <a href="#criador" class="hgh">Quem criou isso<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    </div>
+  </div>
+  <div class="hint"><div class="hl"></div><span class="hlb">scroll</span></div>
+</section>
+
+<!-- STATS -->
+<div class="stats rv">
+  <div class="sti">
+    <div class="st"><div class="stnum"><span class="cnt" data-t="472000">0</span><span class="stunit">+</span></div><p class="stlb">afastamentos por burnout no Brasil em 2025</p><p class="stsrc">Min. Previdência Social · 2025</p></div>
+    <div class="st"><div class="stnum"><span class="cnt" data-t="67">0</span><span class="stunit">%</span></div><p class="stlb">crescimento — maior da série histórica</p><p class="stsrc">INSS · Série histórica</p></div>
+    <div class="st"><div class="stnum"><span class="cnt" data-t="8">0</span><span class="stunit">min</span></div><p class="stlb">por dia para reprogramar o sistema nervoso</p><p class="stsrc">Protocolo ClairiMind · 2026</p></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<section id="quiz-section" style="padding:80px 22px 100px;background:#07070d">
+  <div class="col">
+    <p class="ov rv">Diagnóstico neural gratuito</p>
+    <h2 class="sh rv d1">Descubra qual padrão<br><i>está sabotando você.</i></h2>
+    <p class="sb rv d2" style="margin-bottom:34px">5 perguntas. 2 minutos. Protocolo personalizado gerado agora.</p>
+    <div class="quiz-shell rv d3">
+      <div class="qtrack"><div class="qt" id="qt1"></div><div class="qt" id="qt2"></div><div class="qt" id="qt3"></div><div class="qt" id="qt4"></div><div class="qt" id="qt5"></div></div>
+
+      <div class="qstep active" id="qs1">
+        <p class="qnum">Pergunta 1 de 5</p>
+        <p class="qtxt">Antes de uma tarefa importante, o que costuma acontecer?</p>
+        <div class="qopts">
+          <button class="qopt" data-v="reativo" onclick="sel(this,1)"><div class="qmark"><div class="qmdot"></div></div>Sinto resistência — meu cérebro cria motivos para não começar agora</button>
+          <button class="qopt" data-v="exausto" onclick="sel(this,1)"><div class="qmark"><div class="qmdot"></div></div>Quero começar, mas não tenho energia — a bateria nunca carrega de verdade</button>
+          <button class="qopt" data-v="disperso" onclick="sel(this,1)"><div class="qmark"><div class="qmdot"></div></div>Abro várias tarefas ao mesmo tempo e no final não terminei nenhuma</button>
+        </div>
+        <div class="qnav"><button class="qnxt" id="qn1" onclick="goQ(2)">Próxima →</button></div>
+      </div>
+
+      <div class="qstep" id="qs2">
+        <p class="qnum">Pergunta 2 de 5</p>
+        <p class="qtxt">Ao final de um dia de trabalho, como você normalmente se sente?</p>
+        <div class="qopts">
+          <button class="qopt" data-v="reativo" onclick="sel(this,2)"><div class="qmark"><div class="qmdot"></div></div>Emocionalmente exausto — a ansiedade consumiu mais que o trabalho</button>
+          <button class="qopt" data-v="exausto" onclick="sel(this,2)"><div class="qmark"><div class="qmdot"></div></div>Fisicamente destruído — como se nunca me recuperasse do dia anterior</button>
+          <button class="qopt" data-v="disperso" onclick="sel(this,2)"><div class="qmark"><div class="qmdot"></div></div>Mentalmente fragmentado — muitas abas, sensação de ter feito tudo pela metade</button>
+        </div>
+        <div class="qnav"><button class="qnxt" id="qn2" onclick="goQ(3)">Próxima →</button></div>
+      </div>
+
+      <div class="qstep" id="qs3">
+        <p class="qnum">Pergunta 3 de 5</p>
+        <p class="qtxt">Como você se trata quando não produz o que esperava?</p>
+        <div class="qopts">
+          <button class="qopt" data-v="reativo" onclick="sel(this,3)"><div class="qmark"><div class="qmdot"></div></div>Me culpo muito — sinto que decepcionei a mim mesmo mais uma vez</button>
+          <button class="qopt" data-v="exausto" onclick="sel(this,3)"><div class="qmark"><div class="qmdot"></div></div>Sinto resignação — "era esperado, estou muito cansado para isso"</button>
+          <button class="qopt" data-v="disperso" onclick="sel(this,3)"><div class="qmark"><div class="qmdot"></div></div>Passo para o próximo projeto — fico animado com a nova ideia e esqueço o que não terminei</button>
+        </div>
+        <div class="qnav"><button class="qnxt" id="qn3" onclick="goQ(4)">Próxima →</button></div>
+      </div>
+
+      <div class="qstep" id="qs4">
+        <p class="qnum">Pergunta 4 de 5</p>
+        <p class="qtxt">O que acontece quando você tenta mudar sua rotina de produtividade?</p>
+        <div class="qopts">
+          <button class="qopt" data-v="reativo" onclick="sel(this,4)"><div class="qmark"><div class="qmdot"></div></div>Planejo com entusiasmo — mas a resistência surge antes de começar</button>
+          <button class="qopt" data-v="exausto" onclick="sel(this,4)"><div class="qmark"><div class="qmdot"></div></div>Não acredito mais que vai funcionar — já tentei tantas vezes</button>
+          <button class="qopt" data-v="disperso" onclick="sel(this,4)"><div class="qmark"><div class="qmdot"></div></div>Começo cheio de energia e abandono em 3 dias pela próxima ideia</button>
+        </div>
+        <div class="qnav"><button class="qnxt" id="qn4" onclick="goQ(5)">Próxima →</button></div>
+      </div>
+
+      <div class="qstep" id="qs5">
+        <p class="qnum">Pergunta 5 de 5</p>
+        <p class="qtxt">Uma frase que resume sua relação com produtividade hoje:</p>
+        <div class="qopts">
+          <button class="qopt" data-v="reativo" onclick="sel(this,5)"><div class="qmark"><div class="qmdot"></div></div>"Sei que posso mais — mas minha cabeça me sabota na hora de executar"</button>
+          <button class="qopt" data-v="exausto" onclick="sel(this,5)"><div class="qmark"><div class="qmdot"></div></div>"Estou cansado de estar cansado — quero voltar a ser quem era antes"</button>
+          <button class="qopt" data-v="disperso" onclick="sel(this,5)"><div class="qmark"><div class="qmdot"></div></div>"Tenho energia e vontade — mas não consigo transformar em resultado consistente"</button>
+        </div>
+        <div class="qnav"><button class="qnxt" id="qn5" onclick="startAnalyze()">Analisar meu perfil →</button></div>
+      </div>
+
+      <!-- BRAIN SCAN ANALYZING -->
+      <div class="analyzing" id="analyzing">
+        <div class="scan-frame">
+          <div class="scan-rings"><span></span><span></span><span></span></div>
+          <div class="scan-core"><div class="scan-dot"></div></div>
+          <div class="scan-line"></div>
+        </div>
+        <p class="anl-title">Processando seu perfil neural...</p>
+        <p class="anl-sub" style="margin-bottom:4px;color:var(--w3)">Mapeando padrões de ansiedade, exaustão e dispersão</p>
+        <div class="anl-bars">
+          <div class="anl-row"><span class="anl-label">Reatividade ansiosa</span><div class="anl-track"><div class="anl-fill" id="anl-r"></div></div></div>
+          <div class="anl-row"><span class="anl-label">Exaustão crônica</span><div class="anl-track"><div class="anl-fill" id="anl-e"></div></div></div>
+          <div class="anl-row"><span class="anl-label">Dispersão cognitiva</span><div class="anl-track"><div class="anl-fill" id="anl-d"></div></div></div>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="qres" id="qresult">
+        <div class="qr-top">
+          <div class="ring-wrap">
+            <svg width="94" height="94" viewBox="0 0 94 94">
+              <circle cx="47" cy="47" r="40" stroke="rgba(255,255,255,0.05)" stroke-width="5" fill="none"/>
+              <circle id="ring-arc" cx="47" cy="47" r="40" stroke="#7ab88a" stroke-width="5" fill="none"
+                stroke-dasharray="251" stroke-dashoffset="251" stroke-linecap="round"
+                style="transition:stroke-dashoffset 1.6s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 0 8px rgba(122,184,138,.5))"/>
+            </svg>
+            <div class="ring-inner"><span class="ring-num" id="ring-num">0</span><span class="ring-lbl">/ 100</span></div>
+          </div>
+          <div>
+            <div class="qr-tag" id="qr-tag">Analisando...</div>
+            <div class="qr-name" id="qr-name"><span id="qr-tw"></span><span class="tw-cursor"></span></div>
+            <p class="qr-sub" id="qr-sub"></p>
+          </div>
+        </div>
+        <div class="sbars">
+          <div class="sbar-row"><div><p class="sbar-lbl">Reatividade ansiosa</p><div class="sbar-track"><div class="sbar-fill" id="sb-r"></div></div></div><span class="sbar-val" id="sv-r">0%</span></div>
+          <div class="sbar-row"><div><p class="sbar-lbl">Exaustão crônica</p><div class="sbar-track"><div class="sbar-fill" id="sb-e"></div></div></div><span class="sbar-val" id="sv-e">0%</span></div>
+          <div class="sbar-row"><div><p class="sbar-lbl">Dispersão cognitiva</p><div class="sbar-track"><div class="sbar-fill" id="sb-d"></div></div></div><span class="sbar-val" id="sv-d">0%</span></div>
+        </div>
+        <div class="profile-urgency"><div class="urg-pulse"></div><span id="urg-txt"></span></div>
+        <p class="diag-hd" id="diag-hd">Seu diagnóstico personalizado</p>
+        <div class="dcards">
+          <div class="dc-open" id="dc1"><p class="dco-tag" id="dc1t"></p><p class="dco-title" id="dc1h"></p><p class="dco-body" id="dc1b"></p></div>
+          <div class="dc-partial" id="dc2">
+            <p class="dco-tag" id="dc2t" style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--j);margin-bottom:7px"></p>
+            <p id="dc2h" style="font-size:15px;font-weight:500;color:#f2f0ec;margin-bottom:7px;line-height:1.3"></p>
+            <p class="dcp-vis" id="dc2v"></p>
+            <div class="dcp-blur"><p id="dc2b"></p></div>
+          </div>
+          <div class="dc-locked" id="dc3">
+            <div class="dcl-blur"><p id="dc3b"></p></div>
+            <div class="dcl-overlay"><div class="dcl-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(242,240,236,0.35)" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><p class="dcl-txt">2 insights bloqueados — desbloqueie seu protocolo completo</p></div>
+          </div>
+        </div>
+        <div class="quiz-offer" id="quiz-offer">
+          <p class="qo-pre">Desbloqueie agora</p>
+          <h4 class="qo-title" id="qo-title"></h4>
+          <p class="qo-sub" id="qo-sub"></p>
+          <div class="qo-timer"><div class="qt-dot"></div><span>Oferta encerra em</span><span class="qt-val" id="qtimer">14:59</span></div>
+          <div class="qo-price"><span class="qop-old">R$ 297</span><span class="qop-new"><span class="qop-cur">R$</span>&nbsp;67</span></div>
+          <p class="qo-day">= R$ 2,39 por dia · menos que um café</p>
+          <a href="https://pay.cakto.com.br/37qxnpi_858998" class="qo-btn" id="qo-btn" target="_blank" rel="noopener">Desbloquear meu protocolo completo<svg class="ar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <div class="qo-trust"><div class="qot-sep"></div>Garantia 7 dias<div class="qot-sep"></div>Acesso imediato<div class="qot-sep"></div>Pagamento seguro</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec sp" id="metodo">
+  <div class="col">
+    <p class="ov rv">Como funciona</p>
+    <h2 class="sh rv d1">Simples. Preciso.<br><i>Permanente.</i></h2>
+    <div class="how rv d2">
+      <div class="hwi gcard"><p class="hwin">01</p><div class="hwick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><p class="hwit">Diagnóstico</p><p class="hwib">Mapeamos seu padrão específico de sabotagem neural</p><span class="hwar">→</span></div>
+      <div class="hwi gcard"><p class="hwin">02</p><div class="hwick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><p class="hwit">Protocolo</p><p class="hwib">28 dias, 8 min/dia. Sistema calibrado pro seu perfil</p><span class="hwar">→</span></div>
+      <div class="hwi gcard"><p class="hwin">03</p><div class="hwick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4"/></svg></div><p class="hwit">Clareza</p><p class="hwib">Estado padrão, não exceção. Resultado permanente</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="sec sdk">
+  <div class="col">
+    <p class="ov rv">A transformação</p>
+    <h2 class="sh rv d1">Semana a semana.<br><i>Mudança real.</i></h2>
+    <div class="tl rv d2">
+      <div class="tli"><div class="tlnode"></div><p class="tlwk">Semana 1</p><p class="tltit">Sistema nervoso regulado</p><p class="tlbd">O loop de ansiedade pré-tarefa quebra em 72h</p></div>
+      <div class="tli"><div class="tlnode"></div><p class="tlwk">Semana 2</p><p class="tltit">Clareza sobre o que importa</p><p class="tlbd">As 3 perguntas substituem qualquer planner</p></div>
+      <div class="tli"><div class="tlnode"></div><p class="tlwk">Semana 3</p><p class="tltit">Execução sem resistência</p><p class="tlbd">Tarefas difíceis viram as que você faz primeiro</p></div>
+      <div class="tli"><div class="tlnode"></div><p class="tlwk">Semana 4</p><p class="tltit">Clareza como padrão</p><p class="tlbd">Blueprint Anti-Burnout garante resultado permanente</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEURAL STACK -->
+<section class="sec sp">
+  <div class="col">
+    <p class="ov rv">O método</p>
+    <h2 class="sh rv d1">A arquitetura dos<br><i>28 dias.</i></h2>
+    <div class="nstack">
+      <div class="nsi"><div class="nsn"><div class="nsdot"></div></div><div><p class="nstag">Camada 01 · Semana 1</p><h3 class="nstitle">Protocolo de Reativação</h3><p class="nsper">7 dias · 8 min/dia</p><p class="nsbody">Técnicas de regulação do eixo HPA que tiram o sistema nervoso do modo ameaça antes de qualquer produtividade. Resultado sentido em 72h.</p><div class="nsmet"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Sentido em 72h</div></div></div>
+      <div class="nsi"><div class="nsn"><div class="nsdot"></div></div><div><p class="nstag">Camada 02 · Semanas 2–3</p><h3 class="nstitle">Sistema de Clareza Diária</h3><p class="nsper">14 dias · 3 perguntas/manhã</p><p class="nsbody">Uma metodologia de 3 perguntas que substitui qualquer planner, app ou sistema complexo. Clareza cirúrgica e energia biológica genuína.</p><div class="nsmet"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Elimina 80% das decisões de rotina</div></div></div>
+      <div class="nsi"><div class="nsn"><div class="nsdot"></div></div><div><p class="nstag">Camada 03 · Semana 4</p><h3 class="nstitle">Blueprint Anti-Burnout</h3><p class="nsper">7 dias · estrutura permanente</p><p class="nsbody">Arquitetura de longo prazo. Produtividade sustentável exige recuperação projetada. O ciclo de paralisia não retorna.</p><div class="nsmet"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Resultado permanente</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="sec sdk">
+  <div class="col">
+    <p class="ov rv">Após 28 dias</p>
+    <h2 class="sh rv d1">Você vai se tornar<br><i>essa pessoa.</i></h2>
+    <div class="ocg rv d2">
+      <div class="oci tilt-card"><div class="ocico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4"/></svg></div><div><p class="ocit">Acorda sabendo o que fazer</p><p class="ocib">Sem o ritual de "o que faço hoje?" que consome energia antes de começar</p></div></div>
+      <div class="oci tilt-card"><div class="ocico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div><div><p class="ocit">Executa o difícil primeiro</p><p class="ocib">O loop culpa-procrastinação desaparece para sempre</p></div></div>
+      <div class="oci tilt-card"><div class="ocico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><p class="ocit">Energia às 17h como às 9h</p><p class="ocib">A curva de energia para de colapsar no meio do dia</p></div></div>
+      <div class="oci tilt-card"><div class="ocico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><p class="ocit">Dorme sem ruminar o dia</p><p class="ocib">O Brain Dump esvazia a fila cognitiva antes de dormir</p></div></div>
+      <div class="oci tilt-card"><div class="ocico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><p class="ocit">Produz mais em menos tempo</p><p class="ocib">Cognição no pico, não no modo sobrevivência</p></div></div>
+      <div class="oci tilt-card"><div class="ocico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><p class="ocit">Para de se comparar, começa</p><p class="ocib">Clareza elimina FOMO e paralisia por comparação</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="sec sp">
+  <div class="col">
+    <p class="ov rv">Filtro de perfil</p>
+    <h2 class="sh rv d1">Para quem é.<br><i>Para quem não é.</i></h2>
+    <div class="fwg rv d2">
+      <div class="fwb"><div class="fwh"><div class="fwdot y"></div><p class="fwht">ClairiMind é para você se:</p></div><ul class="fwl">
+        <li class="fwli"><span class="fwck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span>Você sabe que pode mais — mas ansiedade ou exaustão bloqueiam</li>
+        <li class="fwli"><span class="fwck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span>Já tentou sistemas e nenhum ficou por mais de 3 semanas</li>
+        <li class="fwli"><span class="fwck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span>Quer resultado na rotina real, não na rotina ideal</li>
+        <li class="fwli"><span class="fwck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span>Disposto a 8 minutos por dia por 28 dias</li>
+      </ul></div>
+      <div class="fwb"><div class="fwh"><div class="fwdot n"></div><p class="fwht">ClairiMind não é para você se:</p></div><ul class="fwl">
+        <li class="fwli"><span class="fwck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c94444" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Busca pílula mágica sem comprometimento</li>
+        <li class="fwli"><span class="fwck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c94444" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Precisa de diagnóstico ou tratamento clínico</li>
+        <li class="fwli"><span class="fwck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c94444" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Não quer ser honesto sobre seus padrões</li>
+        <li class="fwli"><span class="fwck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c94444" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Acredita que só falta força de vontade</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="sec sdk">
+  <div class="cw">
+    <div class="col" style="padding:0"><p class="ov rv">Comparativo</p><h2 class="sh rv d1">ClairiMind vs.<br><i>tudo que você já tentou.</i></h2></div>
+    <div class="ctbl rv d2">
+      <div class="cth"><div class="cthc">Critério</div><div class="cthc">Força de vontade</div><div class="cthc">Terapia</div><div class="cthc">Apps meditação</div><div class="cthc hl">ClairiMind</div></div>
+      <div class="ctr"><div class="crl">Funciona para mente ansiosa</div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cp">∼</span></div><div class="crc"><span class="cp">∼</span></div><div class="crc"><span class="cy">✓</span></div></div>
+      <div class="ctr"><div class="crl">Resultado em menos de 7 dias</div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cp">∼</span></div><div class="crc"><span class="cy">✓</span></div></div>
+      <div class="ctr"><div class="crl">Protocolo por perfil específico</div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cy">✓</span></div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cy">✓</span></div></div>
+      <div class="ctr"><div class="crl">Cabe na rotina real (≤10 min)</div><div class="crc"><span class="cy">✓</span></div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cy">✓</span></div><div class="crc"><span class="cy">✓</span></div></div>
+      <div class="ctr"><div class="crl">Resultado permanente após 28 dias</div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cp">∼</span></div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cy">✓</span></div></div>
+      <div class="ctr"><div class="crl">Sem R$ 400/sessão</div><div class="crc"><span class="cy">✓</span></div><div class="crc"><span class="cn">✗</span></div><div class="crc"><span class="cy">✓</span></div><div class="crc"><span class="cy">✓</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec sp rv" id="criador">
+  <div class="col">
+    <p class="ov">A pessoa por trás do método</p>
+    <h2 class="sh d1" style="margin-bottom:0">Quem criou o<br><i>ClairiMind.</i></h2>
+    <div class="founder-grid" style="margin-top:44px">
+      <div>
+        <div class="founder-avatar">
+          <div class="fa-init">LM</div>
+          <div class="fa-nm">Lucas Mendes</div>
+          <div class="founder-badge">Criador · ClairiMind</div>
+        </div>
+        <div class="founder-cred">
+          <div class="fc-it"><div class="fc-dot"></div>Pesquisador de neurociência comportamental</div>
+          <div class="fc-it"><div class="fc-dot"></div>Ex-gerente de projetos · burnout em 2021</div>
+          <div class="fc-it"><div class="fc-dot"></div>3 anos desenvolvendo o protocolo</div>
+          <div class="fc-it"><div class="fc-dot"></div>+4.200 pessoas no protocolo em 2026</div>
+        </div>
+      </div>
+      <div class="founder-story">
+        <p class="fs-quote">"Em 2021 eu colapsava. Médico me afastou. Voltei ao trabalho e colapsou de novo. Percebi que o problema não era eu — era o sistema que eu tentava usar."</p>
+        <div class="fs-body">
+          <p>Durante 3 anos mergulhei na literatura de neurociência comportamental, regulação do sistema nervoso e psicologia cognitiva — não como terapeuta, mas como alguém que precisava desesperadamente de um sistema que funcionasse para uma mente como a minha: ansiosa, de alta performance, e completamente imune a qualquer método de produtividade tradicional.</p>
+          <p>O que descobri foi simples e ao mesmo tempo ignorado por toda a indústria de produtividade: você não pode otimizar um sistema nervoso em modo de ameaça. O ClairiMind nasceu dessa descoberta.</p>
+        </div>
+        <div class="fs-sig">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(122,184,138,.12);border:1px solid rgba(122,184,138,.28);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;color:var(--j);flex-shrink:0">LM</div>
+          <div><p class="fss-n">Lucas Mendes</p><p class="fss-t">Criador do ClairiMind · 2026</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="sec sdk">
+  <div class="cw">
+    <div class="col" style="padding:0"><p class="ov rv">Resultados reais</p><h2 class="sh rv d1">O que acontece em<br><i>28 dias.</i></h2></div>
+    <div class="col" style="padding:0 22px;margin-top:28px"><div class="sct rv d1"><div><p class="scnum">+4.200</p><p class="sclb">pessoas já iniciaram o protocolo em 2026</p></div><div class="scpls"><div class="scpd"></div>atualizado em tempo real</div></div></div>
+    <div class="pg" style="padding:0 22px">
+      <div class="pc ft rv tilt-card">
+        <svg class="pc-wave" viewBox="0 0 360 18"><path d="M0 9 Q10 3 20 9 Q30 15 40 9 Q50 3 60 9 Q70 15 80 9 Q90 3 100 9 Q110 15 120 9 Q130 3 140 9 Q150 15 160 9 Q170 3 180 9 Q190 15 200 9 Q210 3 220 9 Q230 15 240 9 Q250 3 260 9 Q270 15 280 9 Q290 3 300 9 Q310 15 320 9 Q330 3 340 9 Q350 15 360 9" stroke="rgba(122,184,138,.55)" stroke-width="1.5" fill="none"/></svg>
+        <div class="pmet">28 dias completos · Perfil Reativo</div>
+        <p class="pq">"Tentei GTD, Notion, acordar às 5h, Pomodoro, planner físico — nada ficava mais de 2 semanas. Na primeira semana do ClairiMind entendi o que nunca ninguém me explicou: minha ansiedade estava ativa antes de qualquer tarefa, e eu tentava ser produtiva em cima disso. É como construir uma casa em terreno pantanoso. O protocolo drenou o pântano primeiro. Hoje sou outra pessoa na minha relação com trabalho."</p>
+        <div class="pf"><div class="pa">JC</div><div><p class="pn">Juliana Costa, 34 anos</p><p class="pr">Analista de Marketing Sênior · São Paulo · Março 2026</p></div></div>
+      </div>
+      <div class="pc rv d1 tilt-card">
+        <div class="pc-screen">
+          <div class="pc-sh"><div class="pc-av">PH</div><div><p class="pc-nm">Pedro Henrique Souza</p><p class="pc-rl">Empreendedor · Belo Horizonte</p></div><div class="pc-vf"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Verificado</div></div>
+          <p class="pc-msg">"29 anos, dono de agência. Burnout em janeiro. No dia 8 acordei sem o peso que carregava há meses. No dia 21 fechei o maior contrato da história da empresa."</p>
+          <div class="pc-res"><div class="pcr-dot"></div>Burnout revertido · Contrato fechado no dia 21</div>
+        </div>
+        <div class="pc-meta"><p class="pc-dt">Fevereiro 2026</p><p class="pc-st">★★★★★</p></div>
+      </div>
+      <div class="pc rv d2 tilt-card">
+        <div class="pc-screen">
+          <div class="pc-sh"><div class="pc-av">CR</div><div><p class="pc-nm">Camila Rodrigues, 42 anos</p><p class="pc-rl">Coordenadora · Florianópolis</p></div><div class="pc-vf"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Verificado</div></div>
+          <p class="pc-msg">"Achei que era mais do mesmo. Na terceira aula chorei. Finalmente entendi por que eu não conseguia ser consistente sem me chamar de preguiçosa a vida toda."</p>
+          <div class="pc-res"><div class="pcr-dot"></div>Perfil Disperso · Consistência na semana 2</div>
+        </div>
+        <div class="pc-meta"><p class="pc-dt">Janeiro 2026</p><p class="pc-st">★★★★★</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COST -->
+<section class="sec sp">
+  <div class="col">
+    <p class="ov rv">Perspectiva de valor</p>
+    <h2 class="sh rv d1">O custo real de<br><i>não mudar nada.</i></h2>
+    <div class="cost rv d2">
+      <p class="cost-main">R$ 67 <span>= R$ 2,39 por dia.</span></p>
+      <p style="font-size:13px;font-weight:300;color:var(--w2);margin-top:7px">Menos que qualquer alternativa. Mais resultado que todas combinadas.</p>
+      <div class="cost-items">
+        <div class="coi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(122,184,138,0.4)" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>1 sessão psicólogo: R$ 300–400</div>
+        <div class="cosep"></div>
+        <div class="coi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(122,184,138,0.4)" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>App meditação/mês: R$ 80</div>
+        <div class="cosep"></div>
+        <div class="coi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(122,184,138,0.4)" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>1 dia travado por ansiedade: R$ 150–800</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="sec sdk" id="oferta">
+  <div class="col">
+    <p class="ov rv" style="justify-content:center;text-align:center">A oferta</p>
+    <h2 class="sh rv d1" style="text-align:center;max-width:100%">Tudo o que você recebe<br><i>hoje.</i></h2>
+    <div class="ofr rv d2">
+      <p class="ofrtag" id="ofr-tag">Acesso completo · 2026</p>
+      <h3 class="ofrtit" id="ofr-title">ClairiMind — <i>Sistema de Clareza Mental</i></h3>
+      <ul class="dlv">
+        <li class="dvi"><span class="dvck"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span><span><span class="dvn">As 3 Camadas em vídeo</span> — módulos curtos, aplicáveis no mesmo dia, acesso vitalício</span></li>
+        <li class="dvi"><span class="dvck"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span><span><span class="dvn">Planilha de Diagnóstico Neural</span> — gera protocolo personalizado automaticamente (Apps Script)</span></li>
+        <li class="dvi"><span class="dvck"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span><span><span class="dvn">7 Scripts de Autorregulação</span> — áudios de 3 min para momentos de travamento agudo</span></li>
+        <li class="dvi"><span class="dvck"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span><span><span class="dvn">Comunidade exclusiva</span> + atualizações gratuitas em 2026</span></li>
+      </ul>
+      <div class="bump"><div class="bumph"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Adicionar: ClairiMind PRO Kit — apenas +R$ 37</div><p class="bumpb">30 rotinas de áudio guiado, Planner Digital integrado e Protocolo de Energia Semanal.</p><p class="bumpp">→ Adicionar em 1 clique antes de finalizar</p></div>
+      <div class="tmrow"><div class="tdot"></div><span>Oferta especial encerra em</span><span class="tm" id="timer2">14:59</span></div>
+      <div class="prb"><span class="pold">R$ 297</span><span class="pnew"><span class="pcur">R$</span>&nbsp;67</span></div>
+      <p class="pnote">Pagamento único · Acesso imediato · 12× sem juros</p>
+      <p class="pday">= R$ 2,39 por dia · menos que um café · mais que qualquer alternativa</p>
+      <a href="https://pay.cakto.com.br/37qxnpi_858998" class="obtn" id="main-cta" target="_blank" rel="noopener">Garantir meu acesso agora<svg class="ar" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <div class="ogar"><div class="ogsep"></div>Hotmart · Pagamento seguro<div class="ogsep"></div>Garantia 7 dias<div class="ogsep"></div>Acesso em segundos</div>
+    </div>
+    <div class="zr rv d3">
+      <div class="zrico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7ab88a" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3 class="zrtit">Risco zero. Absolutamente zero.</h3>
+      <p class="zrbd">Se em 7 dias você não sentir diferença — por qualquer motivo, ou sem nenhum — devolvemos 100%. Sem formulário. Sem prazo. Sem perguntas. Você não perde nada tentando. E pode perder tudo não tentando.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sp">
+  <div class="col">
+    <p class="ov rv" style="justify-content:center;text-align:center">Dúvidas</p>
+    <h2 class="sh rv d1" style="text-align:center;max-width:100%">Perguntas <i>frequentes.</i></h2>
+    <div class="faql">
+      <div class="fqi rv"><button class="fqq" onclick="this.parentElement.classList.toggle('op')">Funciona para quem tem ansiedade clínica?<span class="fqic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19" stroke="#4e4d4a" stroke-width="2"/><line x1="5" y1="12" x2="19" y2="12" stroke="#4e4d4a" stroke-width="2"/></svg></span></button><p class="fqa">Para ansiedade funcional — que não impede de trabalhar, mas reduz consistência e qualidade. Se você tem acompanhamento médico, o protocolo é complementar.</p></div>
+      <div class="fqi rv d1"><button class="fqq" onclick="this.parentElement.classList.toggle('op')">Quanto tempo por dia preciso dedicar?<span class="fqic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19" stroke="#4e4d4a" stroke-width="2"/><line x1="5" y1="12" x2="19" y2="12" stroke="#4e4d4a" stroke-width="2"/></svg></span></button><p class="fqa">8 minutos para o protocolo de regulação. Os vídeos têm 10–18 min e podem ser vistos no seu ritmo. Sem requisito de acordar às 5h.</p></div>
+      <div class="fqi rv d2"><button class="fqq" onclick="this.parentElement.classList.toggle('op')">Como funciona a garantia de 7 dias?<span class="fqic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19" stroke="#4e4d4a" stroke-width="2"/><line x1="5" y1="12" x2="19" y2="12" stroke="#4e4d4a" stroke-width="2"/></svg></span></button><p class="fqa">Garantia incondicional. Sem formulário, sem prazo, sem perguntas. E-mail em até 7 dias — devolvemos 100% imediatamente.</p></div>
+      <div class="fqi rv d3"><button class="fqq" onclick="this.parentElement.classList.toggle('op')">Isso é diferente de outros cursos de produtividade?<span class="fqic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19" stroke="#4e4d4a" stroke-width="2"/><line x1="5" y1="12" x2="19" y2="12" stroke="#4e4d4a" stroke-width="2"/></svg></span></button><p class="fqa">Fundamentalmente. 99% dos cursos ensinam sistemas para um cérebro sem ansiedade. ClairiMind parte da neurociência da ansiedade. A diferença entre correr com uma pedra no sapato — e tirar a pedra primeiro.</p></div>
+      <div class="fqi rv d4"><button class="fqq" onclick="this.parentElement.classList.toggle('op')">Quem é Lucas Mendes e por que confiar no protocolo?<span class="fqic"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19" stroke="#4e4d4a" stroke-width="2"/><line x1="5" y1="12" x2="19" y2="12" stroke="#4e4d4a" stroke-width="2"/></svg></span></button><p class="fqa">Lucas desenvolveu o ClairiMind após seu próprio burnout em 2021. Passou 3 anos pesquisando neurociência comportamental, testando o protocolo com early adopters antes de lançar. Mais de 4.200 pessoas completaram os 28 dias.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="col">
+    <h2 class="fh rv">Você já sabe quem<br>pode ser.<br><i>Agora tem<br>o sistema.</i></h2>
+    <p class="fs rv d1">28 dias. 8 minutos por dia. A pessoa que você já sabe que pode ser.</p>
+    <div class="mag-wrap rv d2"><a href="https://pay.cakto.com.br/37qxnpi_858998" class="hbtn" target="_blank" rel="noopener">Começar agora<svg class="ar" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+    <div class="trust rv d3">
+      <div class="tri"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Compra segura</div>
+      <div class="tri"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Acesso imediato</div>
+      <div class="tri"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Garantia 7 dias</div>
+      <div class="tri"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>12× sem juros</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 ClairiMind · Lucas Mendes · Infraestrutura neural para mentes de alta performance</p>
+  <p><a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a> · <a href="#">Suporte</a></p>
+  <p style="margin-top:9px;max-width:420px;margin-left:auto;margin-right:auto">Produto educacional. Resultados variam. Não substitui acompanhamento médico ou psicológico.</p>
+</footer>
+</div>
+
+<div class="sticky">
+  <div class="stin">
+    <div class="sttxt"><strong id="sticky-title">ClairiMind — R$ 67</strong><span>Oferta 2026 · Garantia 7 dias</span></div>
+    <button class="stbtn" onclick="window.open('https://pay.cakto.com.br/37qxnpi_858998','_blank')">Garantir agora</button>
+  </div>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const $cd=document.getElementById('cd'),$cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function L(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;$cd.style.left=mx+'px';$cd.style.top=my+'px';$cr.style.left=Math.round(rx)+'px';$cr.style.top=Math.round(ry)+'px';requestAnimationFrame(L)})();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'))});
+
+/* ── MOUSE GLOW ── */
+const glow=document.getElementById('mglow');
+let glx=0,gly=0,grx=0,gry=0;
+document.addEventListener('mousemove',e=>{glx=e.clientX;gly=e.clientY;glow.style.opacity='1'});
+(function G(){grx+=(glx-grx)*.06;gry+=(gly-gry)*.06;glow.style.left=Math.round(grx)+'px';glow.style.top=Math.round(gry)+'px';requestAnimationFrame(G)})();
+
+/* ── SCROLL PROGRESS ── */
+const sprog=document.getElementById('sprog');
+window.addEventListener('scroll',()=>{const p=scrollY/(document.body.scrollHeight-window.innerHeight);sprog.style.transform='scaleX('+Math.min(p,1)+')'},{passive:true});
+
+/* ── PARTICLES ── */
+(function(){const c=document.getElementById('pts');for(let i=0;i<24;i++){const pt=document.createElement('div');pt.className='pt';const sz=Math.random()*2+.5,dur=Math.random()*26+16,delay=Math.random()*-32,dx=(Math.random()-.5)*260,left=Math.random()*100;pt.style.cssText=`width:${sz}px;height:${sz}px;left:${left}%;--dx:${dx}px;animation-duration:${dur}s;animation-delay:${delay}s`;c.appendChild(pt)}})();
+
+/* ── SCROLL REVEAL ── */
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}})},{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+/* ── NEURAL STACK REVEAL ── */
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');so.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.nsi').forEach((el,i)=>{el.style.transitionDelay=(i*.18)+'s';so.observe(el)});
+
+/* ── HERO WORD REVEAL ── */
+(function(){
+  const h1=document.getElementById('h1');
+  const lines=h1.querySelectorAll('span,i');
+  let delay=0.35;
+  lines.forEach(line=>{
+    const words=line.textContent.trim().split(' ');
+    if(!words[0])return;
+    line.innerHTML='';
+    words.forEach((w,i)=>{
+      const s=document.createElement('span');
+      s.className='h1-word';
+      s.textContent=w+(i<words.length-1?' ':' ');
+      s.style.transitionDelay=delay+'s';
+      line.appendChild(s);
+      delay+=0.08;
+    });
+  });
+  setTimeout(()=>{h1.querySelectorAll('.h1-word').forEach(w=>w.classList.add('on'))},200);
+})();
+
+/* ── COUNTER ANIMATION ── */
+const animC=(el,t)=>{const dur=2e3,s=performance.now(),big=t>999;(function f(n){const p=Math.min((n-s)/dur,1),e=1-Math.pow(1-p,4),v=Math.floor(e*t);el.textContent=big?v.toLocaleString('pt-BR'):v;if(p<1)requestAnimationFrame(f)})(s)};
+const co=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.cnt').forEach(el=>animC(el,+el.dataset.t));co.unobserve(e.target)}})},{threshold:.4});
+document.querySelectorAll('.stats').forEach(el=>co.observe(el));
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sm',scrollY>60),{passive:true});
+
+/* ── LIVE COUNT FLUCTUATION ── */
+(function(){
+  const el=document.getElementById('live-count');
+  let base=47;
+  setInterval(()=>{base+=Math.round((Math.random()-.45)*3);base=Math.max(28,Math.min(82,base));el.textContent=base},4200);
+})();
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.mag-wrap').forEach(wrap=>{
+  const btn=wrap.querySelector('.hbtn,.obtn');
+  if(!btn)return;
+  wrap.addEventListener('mousemove',e=>{
+    const r=wrap.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*.22;
+    const y=(e.clientY-r.top-r.height/2)*.22;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+  });
+  wrap.addEventListener('mouseleave',()=>{btn.style.transform='';});
+});
+
+/* ── 3D CARD TILT ── */
+document.querySelectorAll('.tilt-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';});
+});
+
+/* ── TIMERS ── */
+function startT(id){const k='cm6t',s=sessionStorage.getItem(k),end=s?+s:Date.now()+15*6e4;if(!s)sessionStorage.setItem(k,end);const el=document.getElementById(id);function u(){const l=Math.max(0,end-Date.now()),m=Math.floor(l/6e4),s2=Math.floor((l%6e4)/1e3);if(el)el.textContent=String(m).padStart(2,'0')+':'+String(s2).padStart(2,'0');if(l>0)setTimeout(u,1e3)}u()}
+startT('qtimer');startT('timer2');
+
+/* ── TYPEWRITER ── */
+function tw(el,txt,sp=44){let i=0;el.textContent='';const t=()=>{if(i<txt.length){el.textContent+=txt[i++];setTimeout(t,sp)}};t()}
+
+/* ── SCORE RING ── */
+function animRing(pct){
+  const circ=251,off=circ-(circ*pct/100);
+  document.getElementById('ring-arc').style.strokeDashoffset=off;
+  let c=0;const el=document.getElementById('ring-num');
+  const st=()=>{c=Math.min(c+1,pct);el.textContent=c;if(c<pct)requestAnimationFrame(st)};
+  requestAnimationFrame(st);
+}
+
+/* ══ QUIZ ENGINE ══════════════════════ */
+const votes={reativo:0,exausto:0,disperso:0},chosen={};
+let winProfile='';
+
+const P={
+  reativo:{
+    tag:'Perfil · Reativo de Alta Intensidade',
+    name:'Mente Reativa',
+    sub:'Seu sistema nervoso está em alerta constante. A resistência antes de tarefas importantes não é fraqueza — é neurobiologia que pode ser revertida em 72h.',
+    score:78,bars:{reativo:84,exausto:42,disperso:31},
+    urg:'312 pessoas com Perfil Reativo iniciaram o protocolo nos últimos 7 dias',
+    dc:[
+      {tag:'Insight 01 · A raiz do problema',title:'O que realmente acontece no seu cérebro',body:'A amígdala — o centro de alarme neural — dispara antes de você abrir o documento. O eixo HPA libera cortisol nos momentos errados. Isso não é falta de foco: é um reflexo de ameaça condicionado ao longo de meses ou anos.'},
+      {tag:'Insight 02 · O loop invisível',titleV:'Por que a procrastinação virou um vício neurológico',prev:'Cada vez que você evita a tarefa, o cérebro registra um micro-alívio. Esse alívio é recompensador. O que significa que...',blur:'...a procrastinação literalmente construiu um circuito de recompensa no seu córtex pré-frontal. Você não está sendo fraco — está sendo condicionado. Esse circuito se fortalece a cada ciclo. É por isso que acordar cheio de intenção e terminar o dia sem ter feito o que importa virou um padrão repetível e previsível.'},
+      {blur:'O Protocolo de Reativação da Camada 1 foi desenhado especificamente para o perfil Reativo. Em 7 dias você vai aprender as 3 técnicas de regulação do eixo HPA que quebram a resistência antes de qualquer tarefa. Os resultados aparecem em 72 horas — não em semanas.'}
+    ],
+    qotTitle:'Desbloqueie seu Protocolo Reativo completo.',
+    qotSub:'As 2 camadas restantes + o protocolo completo de 28 dias para Mentes Reativas.',
+    ofrTag:'Protocolo Reativo · Acesso completo 2026',
+    ofrTitle:'ClairiMind <i>Protocolo Reativo</i>',
+    ctaTxt:'Desbloquear meu Protocolo Reativo',
+    stickyTxt:'Protocolo Reativo — R$ 67'
+  },
+  exausto:{
+    tag:'Perfil · Exausto Crônico',
+    name:'Mente Exausta',
+    sub:'Você está operando abaixo da capacidade real há meses. O cérebro entrou em modo de conservação de energia. A solução não começa pela produtividade — começa pela restauração.',
+    score:72,bars:{reativo:36,exausto:88,disperso:28},
+    urg:'204 pessoas com Perfil Exausto reverteram o burnout nos últimos 30 dias',
+    dc:[
+      {tag:'Insight 01 · O diagnóstico real',title:'Por que sua bateria nunca carrega de verdade',body:'Desgaste crônico esgota reservatórios de dopamina e serotonina. Sem esses recursos, o cérebro opera em baixo consumo. Você funciona — mas nunca no pico. E cada esforço sem recuperação adequada aprofunda o déficit.'},
+      {tag:'Insight 02 · O erro mais comum',titleV:'Por que "descansar mais" não está funcionando',prev:'Descanso passivo — Netflix, redes sociais, dormir mais — não repõe recursos cognitivos esgotados. Para o perfil Exausto...',blur:'...o descanso passivo pode piorar porque o sistema nervoso continua ativado sem processamento real. O cérebro precisa de recuperação ativa: movimentos específicos, silêncio estruturado, protocolos de descarga neural. É uma ciência que 99% das pessoas nunca acessou. E é o coração do Protocolo de Recarga da Camada 3.'},
+      {blur:'O plano de restauração para o perfil Exausto começa antes de qualquer tentativa de produtividade. A Camada 1 tem um protocolo específico que prepara o sistema nervoso para absorver mudança. Pular essa etapa e ir direto para técnicas de produtividade é o erro que faz as pessoas colapsarem de novo.'}
+    ],
+    qotTitle:'Desbloqueie seu Protocolo de Restauração completo.',
+    qotSub:'As 2 camadas restantes + o protocolo específico para Mentes Exaustas — começando pela recuperação.',
+    ofrTag:'Protocolo Exausto · Acesso completo 2026',
+    ofrTitle:'ClairiMind <i>Protocolo Exausto</i>',
+    ctaTxt:'Desbloquear meu Protocolo de Restauração',
+    stickyTxt:'Protocolo Exausto — R$ 67'
+  },
+  disperso:{
+    tag:'Perfil · Disperso Hiperconectado',
+    name:'Mente Dispersa',
+    sub:'Você tem energia e vontade — o problema é sustentação. A hiperconectividade digital reprogramou seu sistema de atenção para o fragmentado.',
+    score:75,bars:{reativo:27,exausto:34,disperso:92},
+    urg:'278 pessoas com Perfil Disperso conquistaram consistência nos últimos 30 dias',
+    dc:[
+      {tag:'Insight 01 · A reprogramação real',title:'Seu cérebro foi literalmente treinado para a distração',body:'Cada notificação, cada scroll, cada aba nova liberou micro-doses de dopamina por anos. Isso criou um circuito que associa novidade a recompensa. O resultado: o cérebro sente desconforto físico real quando não há estimulação nova. Sustentar foco virou biologicamente doloroso.'},
+      {tag:'Insight 02 · O que não vai funcionar',titleV:'Por que bloquear redes sociais não resolve',prev:'Bloqueadores de app, modo avião, Pomodoro — todas essas ferramentas atacam o sintoma. O problema real é que...',blur:'...o circuito dopaminérgico de busca por novidade continua ativo mesmo sem redes sociais. Você vai encontrar outra forma de estimulação. O ClairiMind ataca o circuito na raiz. A Camada 2 inclui o Protocolo de Âncora Cognitiva — a única técnica que treina o córtex pré-frontal a sustentar atenção voluntária por períodos crescentes.'},
+      {blur:'O sistema de clareza para o perfil Disperso começa com uma única mudança de ambiente — não de comportamento. Quando o ambiente certo é criado, o comportamento muda automaticamente. É o que a neurociência chama de design de contexto. E é a estratégia central da Camada 2 para o seu perfil.'}
+    ],
+    qotTitle:'Desbloqueie seu Protocolo de Foco completo.',
+    qotSub:'As 2 camadas restantes + o protocolo de Âncora Cognitiva para Mentes Dispersas.',
+    ofrTag:'Protocolo Disperso · Acesso completo 2026',
+    ofrTitle:'ClairiMind <i>Protocolo Disperso</i>',
+    ctaTxt:'Desbloquear meu Protocolo de Foco',
+    stickyTxt:'Protocolo Disperso — R$ 67'
+  }
+};
+
+function sel(el,q){
+  document.getElementById('qs'+q).querySelectorAll('.qopt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  const v=el.dataset.v;
+  if(chosen[q])votes[chosen[q]]--;
+  chosen[q]=v;votes[v]++;
+  document.getElementById('qn'+q).classList.add('show');
+}
+
+function goQ(n){
+  document.querySelectorAll('.qstep').forEach(s=>s.classList.remove('active'));
+  document.getElementById('qs'+n).classList.add('active');
+  for(let i=1;i<n;i++)document.getElementById('qt'+i).classList.add('done');
+  document.getElementById('qt'+(n-1)).classList.add('done');
+  document.getElementById('qt'+n).classList.add('cur');
+}
+
+function startAnalyze(){
+  for(let i=1;i<=5;i++){const el=document.getElementById('qt'+i);el.classList.add('done');el.classList.remove('cur')}
+  document.querySelectorAll('.qstep').forEach(s=>s.classList.remove('active'));
+  const a=document.getElementById('analyzing');a.classList.add('show');
+  const w=Object.keys(votes).reduce((a,b)=>votes[a]>=votes[b]?a:b);
+  winProfile=w;const pr=P[w];
+  setTimeout(()=>{['r','e','d'].forEach((k,i)=>{const keys=['reativo','exausto','disperso'];setTimeout(()=>{document.getElementById('anl-'+k).style.width=pr.bars[keys[i]]+'%'},i*220)})},80);
+  setTimeout(()=>{a.classList.remove('show');showResult(pr);try{if(typeof fbq!=='undefined')fbq('trackCustom','QuizComplete',{profile:w});if(typeof gtag!=='undefined')gtag('event','quiz_complete',{profile:w})}catch(e){}},3000);
+}
+
+function showResult(pr){
+  const res=document.getElementById('qresult');res.classList.add('show');
+  document.getElementById('qr-tag').textContent=pr.tag;
+  setTimeout(()=>tw(document.getElementById('qr-tw'),pr.name,46),300);
+  document.getElementById('qr-sub').textContent=pr.sub;
+  setTimeout(()=>animRing(pr.score),600);
+  setTimeout(()=>{
+    const fills=['r','e','d'],keys=['reativo','exausto','disperso'];
+    keys.forEach((k,i)=>{
+      const pct=pr.bars[k];
+      document.getElementById('sb-'+fills[i]).style.width=pct+'%';
+      let c=0;const el=document.getElementById('sv-'+fills[i]);
+      const st=()=>{c=Math.min(c+2,pct);el.textContent=c+'%';if(c<pct)requestAnimationFrame(st)};
+      requestAnimationFrame(st);
+    });
+  },800);
+  document.getElementById('urg-txt').textContent=pr.urg;
+  const dc=pr.dc;
+  document.getElementById('dc1t').textContent=dc[0].tag;
+  document.getElementById('dc1h').textContent=dc[0].title;
+  document.getElementById('dc1b').textContent=dc[0].body;
+  document.getElementById('dc2t').textContent=dc[1].tag;
+  document.getElementById('dc2h').textContent=dc[1].titleV;
+  document.getElementById('dc2v').textContent=dc[1].prev;
+  document.getElementById('dc2b').textContent=dc[1].blur;
+  document.getElementById('dc3b').textContent=dc[2].blur;
+  document.getElementById('qo-title').textContent=pr.qotTitle;
+  document.getElementById('qo-sub').textContent=pr.qotSub;
+  document.getElementById('ofr-tag').textContent=pr.ofrTag;
+  document.getElementById('ofr-title').innerHTML=pr.ofrTitle;
+  const mainCta=document.getElementById('main-cta');
+  mainCta.textContent='';
+  mainCta.innerHTML=pr.ctaTxt+' <svg class="ar" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+  mainCta.href='https://pay.cakto.com.br/37qxnpi_858998';
+  document.getElementById('sticky-title').textContent=pr.stickyTxt;
+  setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'start'}),220);
+}
+</script>
+</body>
+</html>
